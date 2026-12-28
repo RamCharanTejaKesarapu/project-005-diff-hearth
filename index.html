@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DiffHearth — technical-blueprint OpenAPI 3.x semantic contract diff studio that surfaces breaking API changes, SemVer bumps, and consumer blast radius at a glance.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>DiffHearth — API Contract Diff &amp; Breaking Change Telemetry</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2307111F' stroke='%2356C2FF' stroke-width='1.5'/%3E%3Cpath d='M9 11h6M9 16h10M9 21h4' stroke='%2356C2FF' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='21' r='3' fill='%23FF7A88'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#diff" class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7h8M5 12h14M5 17h6"/>
+            <circle cx="17" cy="17" r="3" stroke="#FF7A88"/>
+            <circle cx="18" cy="7" r="2" stroke="#3ED598"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">DiffHearth</span>
+          <span class="brand-sub">Contract Diff Blueprint</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Workspace views">
+        <button type="button" class="nav-tab is-active" data-nav="diff" aria-current="page">Diff</button>
+        <button type="button" class="nav-tab" data-nav="workbench">Workbench</button>
+        <button type="button" class="nav-tab" data-nav="blast">Blast Radius</button>
+        <button type="button" class="nav-tab" data-nav="report">PR Report</button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="header-semver-badge" class="pill pill-breaking">MAJOR</span>
+        <button type="button" class="btn btn-sm" id="btn-shortcuts" aria-label="Keyboard shortcuts" title="Shortcuts (?)">?</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-run-diff-header">Run Diff</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-container" tabindex="-1">
+    <noscript>
+      <div class="empty-state">
+        <h3>JavaScript required</h3>
+        <p>DiffHearth analyzes OpenAPI JSON schemas locally inside your browser without uploading specs.</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <span>DiffHearth · 100% browser-local OpenAPI 3.x contract diffing · Zero uploads, zero trackers</span>
+    <span><button type="button" id="btn-save-snapshot" style="text-decoration:underline;cursor:pointer;color:var(--accent-cyan);">Save review snapshot</button></span>
+  </footer>
+
+  <div id="overlay-root" aria-live="polite"></div>
+  <div id="toast-root" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
